@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ML to LLM Learning Path</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-2: #eef5f7;
+      --text: #172033;
+      --muted: #5f6d7e;
+      --primary: #2563eb;
+      --primary-2: #0f766e;
+      --accent: #f59e0b;
+      --violet: #7c3aed;
+      --danger: #ef4444;
+      --success: #10b981;
+      --border: #dbe5ee;
+      --shadow: 0 18px 45px rgba(36, 48, 72, 0.12);
+      --soft-shadow: 0 8px 24px rgba(36, 48, 72, 0.08);
+      --radius: 12px;
+      --transition: 0.25s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0d1321;
+      --surface: #151f32;
+      --surface-2: #101827;
+      --text: #edf4ff;
+      --muted: #a7b4c7;
+      --primary: #60a5fa;
+      --primary-2: #2dd4bf;
+      --accent: #fbbf24;
+      --violet: #a78bfa;
+      --border: #2a3850;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+      --soft-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 5% 5%, rgba(37, 99, 235, 0.12), transparent 28rem),
+        radial-gradient(circle at 95% 0%, rgba(16, 185, 129, 0.13), transparent 26rem),
+        linear-gradient(180deg, var(--bg), color-mix(in srgb, var(--bg) 88%, var(--surface-2)));
+      color: var(--text);
+      line-height: 1.6;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    button, input { font: inherit; }
+    a { color: inherit; }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 42px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+      gap: 24px;
+      align-items: stretch;
+      padding: 34px;
+      border: 1px solid color-mix(in srgb, var(--primary) 20%, var(--border));
+      border-radius: 18px;
+      background:
+        linear-gradient(135deg, rgba(37, 99, 235, 0.96), rgba(15, 118, 110, 0.9)),
+        var(--primary);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -50% 35%;
+      height: 260px;
+      background: rgba(255, 255, 255, 0.15);
+      transform: rotate(-7deg);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 0.78rem;
+      font-weight: 750;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-top: 18px;
+      max-width: 760px;
+      font-size: clamp(2.2rem, 5vw, 4.7rem);
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin-top: 18px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1.08rem;
+    }
+
+    .hero-panel {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      align-content: center;
+      gap: 14px;
+      min-height: 250px;
+      padding: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-panel strong { font-size: 2.25rem; line-height: 1; }
+    .hero-panel span { color: rgba(255, 255, 255, 0.84); }
+
+    .overview-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+
+    .overview-item, .pace-card, .milestone, .progress-dashboard, .controls, .supplementary {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .overview-item {
+      padding: 16px;
+      min-height: 108px;
+    }
+
+    .overview-item b {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--primary);
+      font-size: 1.35rem;
+    }
+
+    .overview-item span { color: var(--muted); font-size: 0.94rem; }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 14px;
+    }
+
+    .button-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn {
+      min-height: 40px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 9px 14px;
+      background: var(--primary);
+      color: white;
+      cursor: pointer;
+      font-weight: 750;
+      transition: transform var(--transition), background var(--transition), border var(--transition);
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    .progress-dashboard {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+
+    .progress-title h2 { font-size: 1.15rem; }
+    .progress-title p { color: var(--muted); font-size: 0.94rem; }
+
+    .progress-bar-container {
+      height: 12px;
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: var(--border);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--success), var(--primary-2), var(--accent));
+      transition: width 0.45s ease;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(86px, 1fr));
+      gap: 12px;
+      text-align: center;
+    }
+
+    .stat-item {
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+    }
+
+    .stat-item h3 { color: var(--primary); font-size: 1.55rem; line-height: 1; }
+    .stat-item p { margin-top: 5px; color: var(--muted); font-size: 0.78rem; }
+
+    .learning-companion {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .pace-card {
+      padding: 18px;
+      border-top: 4px solid var(--primary);
+    }
+
+    .pace-card:nth-child(2) { border-top-color: var(--primary-2); }
+    .pace-card:nth-child(3) { border-top-color: var(--accent); }
+    .pace-card h3 { font-size: 1rem; }
+    .pace-card p { margin-top: 6px; color: var(--muted); font-size: 0.94rem; }
+
+    .milestone-map {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .milestone {
+      padding: 12px 10px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .milestone b {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 8px;
+      bottom: 10px;
+      width: 4px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--primary), var(--primary-2), var(--accent), var(--violet));
+    }
+
+    .phase {
+      position: relative;
+      margin-bottom: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), border var(--transition);
+    }
+
+    .phase:hover { transform: translateY(-2px); }
+
+    .phase::before {
+      content: "";
+      position: absolute;
+      left: -27px;
+      top: 28px;
+      width: 18px;
+      height: 18px;
+      z-index: 2;
+      border: 4px solid var(--surface);
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent);
+    }
+
+    .phase-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+      padding: 20px;
+      cursor: pointer;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 9%, transparent), transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .phase-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .phase-number {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--primary) 14%, var(--surface));
+      color: var(--primary);
+      font-weight: 850;
+    }
+
+    .phase-header h2 {
+      font-size: clamp(1.05rem, 2.2vw, 1.42rem);
+      line-height: 1.2;
+    }
+
+    .phase-header p {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .phase-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    .mini-progress {
+      width: 92px;
+      height: 7px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: var(--border);
+    }
+
+    .mini-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--success), var(--primary-2));
+      transition: width 0.3s ease;
+    }
+
+    .phase-image {
+      position: relative;
+      height: clamp(180px, 25vw, 292px);
+      overflow: hidden;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 8%, transparent), color-mix(in srgb, var(--primary-2) 8%, transparent));
+    }
+
+    .phase-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .phase:hover .phase-image img { transform: scale(1.025); }
+
+    .phase-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s ease;
+    }
+
+    .phase.expanded .phase-content { max-height: 2600px; }
+    .phase-content-inner { padding: 22px; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .meta-card {
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+    }
+
+    .meta-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .meta-card b {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.98rem;
+    }
+
+    .focus-tags, .resource-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .focus-tag, .resource-tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .focus-tag {
+      border: 1px solid color-mix(in srgb, var(--primary-2) 28%, var(--border));
+      background: color-mix(in srgb, var(--primary-2) 10%, transparent);
+      color: var(--primary-2);
+    }
+
+    .resource-tag {
+      border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+      background: color-mix(in srgb, var(--primary) 10%, transparent);
+      color: var(--primary);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .resource-tag:hover { background: var(--primary); color: white; }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+      gap: 20px;
+      align-items: start;
+      margin-top: 20px;
+    }
+
+    .section { margin-bottom: 20px; }
+    .section h3 {
+      margin-bottom: 9px;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .section ul { padding-left: 20px; }
+    .section li { margin-bottom: 7px; }
+
+    .project-callout, .checkpoint {
+      margin-bottom: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, transparent), color-mix(in srgb, var(--surface) 96%, transparent));
+    }
+
+    .checkpoint {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--violet) 13%, transparent), color-mix(in srgb, var(--surface) 96%, transparent));
+    }
+
+    .project-callout h3, .checkpoint h3 { color: var(--text); }
+    .project-callout p, .checkpoint p { color: var(--muted); }
+
+    .criteria-list {
+      list-style: none;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .criteria-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 96%, transparent);
+    }
+
+    .criteria-list li:last-child { border-bottom: 0; }
+
+    .criteria-list input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .criteria-list label { flex: 1; cursor: pointer; }
+    .criteria-list li.checked label { color: var(--muted); text-decoration: line-through; }
+
+    .supplementary {
+      margin-top: 28px;
+      padding: 24px;
+    }
+
+    .supplementary h2 { color: var(--primary); font-size: 1.3rem; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .note-card {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+
+    .note-card h3 { margin-bottom: 8px; font-size: 1rem; }
+    .note-card ul { padding-left: 18px; }
+    .note-card li { margin-bottom: 6px; }
+
+    footer {
+      padding: 34px 20px 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero,
+      .progress-dashboard,
+      .content-grid,
+      .learning-companion,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .overview-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .milestone-map { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: min(100% - 20px, 1180px); padding-top: 10px; }
+      .hero { padding: 24px 18px; border-radius: 14px; }
+      .overview-strip, .milestone-map, .meta-grid, .stats { grid-template-columns: 1fr; }
+      .phase-header { grid-template-columns: 1fr; }
+      .phase-controls { justify-content: space-between; white-space: normal; }
+      .timeline { padding-left: 18px; }
+      .timeline::before { left: 5px; }
+      .phase::before { left: -20px; width: 14px; height: 14px; }
+      .phase-content-inner { padding: 16px; }
+      .phase-title-row { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">Project-driven AI roadmap</span>
+        <h1>Machine Learning to LLM Systems</h1>
+        <p>A practical path for software engineers who want to move from classical ML fundamentals to retrieval, evaluation, fine-tuning, and production-grade LLM architecture.</p>
+      </div>
+      <aside class="hero-panel" aria-label="Roadmap summary">
+        <strong>11 phases</strong>
+        <span>Designed as a portfolio-building journey with checkpoints, projects, and measurable completion criteria.</span>
+        <div class="focus-tags">
+          <span class="focus-tag">ML</span>
+          <span class="focus-tag">Deep Learning</span>
+          <span class="focus-tag">RAG</span>
+          <span class="focus-tag">Evaluation</span>
+        </div>
+      </aside>
+    </header>
+
+    <section class="overview-strip" aria-label="Learning path overview">
+      <div class="overview-item"><b>50</b><span>completion criteria across the path</span></div>
+      <div class="overview-item"><b>28</b><span>hands-on projects and portfolio ideas</span></div>
+      <div class="overview-item"><b>3 tracks</b><span>fast, moderate, and deep-dive pacing</span></div>
+      <div class="overview-item"><b>1 goal</b><span>build AI systems people can trust and maintain</span></div>
+    </section>
+
+    <section class="learning-companion" aria-label="Recommended pacing">
+      <div class="pace-card">
+        <h3>Fast track</h3>
+        <p>6 months at 10-15 hours per week. Keep notes short, build every project, and avoid deep theory detours.</p>
+      </div>
+      <div class="pace-card">
+        <h3>Steady track</h3>
+        <p>9 months at 5-8 hours per week. Best default for engineers balancing work, practice, and portfolio polish.</p>
+      </div>
+      <div class="pace-card">
+        <h3>Deep track</h3>
+        <p>12 months or more. Add papers, from-scratch implementations, and production observability exercises.</p>
+      </div>
+    </section>
+
+    <section class="milestone-map" aria-label="Milestone map">
+      <div class="milestone"><b>ML</b>Phases 1-2</div>
+      <div class="milestone"><b>DL</b>Phase 3</div>
+      <div class="milestone"><b>NLP</b>Phase 4</div>
+      <div class="milestone"><b>Models</b>Phases 5-6</div>
+      <div class="milestone"><b>Apps</b>Phases 7-8</div>
+      <div class="milestone"><b>Quality</b>Phases 9-10</div>
+      <div class="milestone"><b>Production</b>Phase 11</div>
+    </section>
+
+    <div class="controls">
+      <div class="button-row">
+        <button class="btn" type="button" onclick="expandAll()">Expand All</button>
+        <button class="btn btn-outline" type="button" onclick="collapseAll()">Collapse All</button>
+        <button class="btn btn-outline" type="button" onclick="resetProgress()">Reset Progress</button>
+      </div>
+      <button class="btn btn-outline" type="button" onclick="toggleTheme()" aria-label="Toggle light or dark theme">Toggle Theme</button>
+    </div>
+
+    <section class="progress-dashboard" aria-label="Overall progress">
+      <div class="progress-title">
+        <h2>Your Overall Progress</h2>
+        <p>Use the criteria checkboxes as a lightweight study log. Your progress is saved in this browser.</p>
+        <div class="progress-bar-container"><div class="progress-bar" id="main-progress"></div></div>
+      </div>
+      <div class="stats">
+        <div class="stat-item"><h3 id="total-completed">0</h3><p>Criteria Completed</p></div>
+        <div class="stat-item"><h3 id="total-phases">11</h3><p>Phases</p></div>
+        <div class="stat-item"><h3 id="completion-pct">0%</h3><p>Completion Rate</p></div>
+      </div>
+    </section>
+
+    <main class="timeline" id="timeline" aria-label="Learning phases"></main>
+
+    <section class="supplementary">
+      <h2>Supplementary Roadmap</h2>
+      <div class="grid-2">
+        <div class="note-card">
+          <h3>Portfolio projects to finish</h3>
+          <ul>
+            <li>Classic ML prediction system with evaluation report.</li>
+            <li>Deep learning model with a reproducible training loop.</li>
+            <li>Transformer or attention module from scratch.</li>
+            <li>LLM assistant with tools, validation, and structured output.</li>
+            <li>Production-style RAG system with retrieval and answer evals.</li>
+          </ul>
+        </div>
+        <div class="note-card">
+          <h3>Common mistakes to avoid</h3>
+          <ul>
+            <li>Jumping into fine-tuning before measuring prompt and RAG baselines.</li>
+            <li>Using frameworks before understanding the data flow.</li>
+            <li>Skipping golden datasets, cost tracking, and prompt versioning.</li>
+            <li>Treating citations as decoration instead of a measured contract.</li>
+          </ul>
+        </div>
+        <div class="note-card">
+          <h3>Practical tech stack</h3>
+          <ul>
+            <li>Python, SQL, Bash, Git, NumPy, pandas, scikit-learn.</li>
+            <li>PyTorch, Hugging Face Transformers, Datasets, PEFT.</li>
+            <li>FastAPI, Pydantic, PostgreSQL, pgvector, Qdrant.</li>
+            <li>Langfuse, OpenTelemetry, MLflow or Weights and Biases.</li>
+          </ul>
+        </div>
+        <div class="note-card">
+          <h3>How to read this roadmap</h3>
+          <ul>
+            <li>Read the goal first, then scan the outcome and checkpoint.</li>
+            <li>Pick one practical project per phase as your proof of learning.</li>
+            <li>Only mark criteria complete when you can explain or demo the skill.</li>
+            <li>Return to evaluation and production notes after each LLM project.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Designed for engineers building real-world AI systems. Prioritize fundamentals, RAG, evaluation, and production design.</p>
+      <p style="margin-top:10px; font-size:0.85rem;">New local copy with generated illustrations. Original Downloads file is not modified.</p>
+    </footer>
+  </div>
+
+  <script>
+    const phasesData = [
+      {
+        id: 1,
+        title: "Machine Learning Foundations",
+        image: "assets/phase-01-ml-foundations.png",
+        duration: "3-4 weeks",
+        difficulty: "Beginner to intermediate",
+        outcome: "Train, compare, and explain classical ML models.",
+        checkpoint: "Can you choose the right metric for a churn, fraud, or pricing problem and explain why?",
+        focusTags: ["supervised learning", "metrics", "feature engineering", "scikit-learn"],
+        goal: "Build a solid understanding of how ML systems learn from data, make predictions, and are evaluated.",
+        topics: ["Supervised and unsupervised learning", "Regression, classification, and clustering", "Feature engineering", "Overfitting and underfitting", "Bias-variance tradeoff", "Regularization and cross-validation", "Linear/logistic regression, k-NN, decision trees, random forests, GBM, SVM, k-means, PCA", "Accuracy, precision, recall, F1, ROC-AUC, MSE, MAE"],
+        resources: [{ name: "Stanford CS229", url: "https://cs229.stanford.edu/" }, { name: "Stanford Online CS229", url: "https://online.stanford.edu/courses/cs229-machine-learning" }, { name: "scikit-learn User Guide", url: "https://scikit-learn.org/stable/user_guide.html" }, { name: "Kaggle Learn: ML", url: "https://www.kaggle.com/learn/intro-to-machine-learning" }],
+        projects: [{ name: "Customer churn prediction", desc: "Predict customer departure using classification and feature engineering." }, { name: "Fraud or anomaly detection", desc: "Handle imbalanced datasets and tune precision/recall thresholds." }, { name: "House price prediction", desc: "Regression with missing values and categorical encoding." }],
+        criteria: ["Explain the difference between classification and regression", "Train and evaluate a model using scikit-learn", "Choose suitable metrics for a business problem", "Explain overfitting and how to reduce it", "Build a complete notebook from data loading to evaluation"]
+      },
+      {
+        id: 2,
+        title: "Math for Machine Learning",
+        image: "assets/phase-02-math.png",
+        duration: "2-4 weeks",
+        difficulty: "Intermediate",
+        outcome: "Read core ML equations without getting blocked.",
+        checkpoint: "Can you explain gradient descent visually, numerically, and in one plain-language paragraph?",
+        focusTags: ["linear algebra", "probability", "gradients", "optimization"],
+        goal: "Understand the mathematical ideas needed for ML and deep learning without going too deep into theory.",
+        topics: ["Linear algebra: vectors, matrices, tensors, eigenvalues, SVD", "Probability and statistics: distributions, Bayes, MLE", "Calculus and optimization: derivatives, gradients, chain rule, GD, SGD, Adam"],
+        resources: [{ name: "Mathematics for ML", url: "https://mml-book.github.io/" }, { name: "3Blue1Brown: Linear Algebra", url: "https://www.3blue1brown.com/topics/linear-algebra" }, { name: "3Blue1Brown: Neural Networks", url: "https://www.3blue1brown.com/topics/neural-networks" }, { name: "Khan Academy: Linear Algebra", url: "https://www.khanacademy.org/math/linear-algebra" }],
+        projects: [{ name: "NumPy linear regression", desc: "Implement from scratch without sklearn." }, { name: "NumPy logistic regression", desc: "Implement gradient descent manually." }, { name: "Visualize gradient descent", desc: "Plot convergence on a simple function." }, { name: "Explain backpropagation", desc: "Write a clear conceptual explanation." }],
+        criteria: ["Explain what a gradient is", "Explain why gradient descent works", "Understand matrix multiplication in neural network layers", "Read basic ML equations without feeling blocked"]
+      },
+      {
+        id: 3,
+        title: "Deep Learning Foundations",
+        image: "assets/phase-03-deep-learning.png",
+        duration: "4-6 weeks",
+        difficulty: "Intermediate",
+        outcome: "Build and debug PyTorch training loops.",
+        checkpoint: "Can you tell whether a training issue is data, model capacity, optimization, or evaluation?",
+        focusTags: ["PyTorch", "training loops", "CNNs", "embeddings"],
+        goal: "Learn how neural networks work and how to build them using PyTorch.",
+        topics: ["Perceptrons, MLPs, activations, losses, backpropagation, optimizers", "CNNs, RNNs, LSTMs, GRUs, embeddings", "PyTorch tensors, autograd, DataLoader, nn.Module, training and validation loops, GPU basics"],
+        resources: [{ name: "Dive into Deep Learning", url: "https://d2l.ai/" }, { name: "PyTorch Tutorials", url: "https://pytorch.org/tutorials/" }, { name: "Fast.ai Practical DL", url: "https://course.fast.ai/" }],
+        projects: [{ name: "Image classifier", desc: "Train a CNN on CIFAR-10 or Fashion-MNIST and track loss." }, { name: "Text classifier", desc: "Build sentiment analysis with embeddings and sequence handling." }, { name: "Simple text generator", desc: "Train a character or token-level generator on a small corpus." }],
+        criteria: ["Write a PyTorch training loop without copying blindly", "Explain forward pass and backward pass", "Debug overfitting and underfitting", "Train a model and track loss over time"]
+      },
+      {
+        id: 4,
+        title: "NLP Foundations",
+        image: "assets/phase-04-nlp.png",
+        duration: "3-4 weeks",
+        difficulty: "Intermediate",
+        outcome: "Build basic text pipelines and explain embeddings.",
+        checkpoint: "Can you compare keyword search and semantic search using a real example?",
+        focusTags: ["tokenization", "TF-IDF", "embeddings", "NER"],
+        goal: "Understand how text is represented, processed, and modeled before moving into LLMs.",
+        topics: ["Classical NLP: tokenization, stemming, TF-IDF, n-grams, bag of words", "Neural NLP: Word2Vec, GloVe, FastText, Seq2Seq, attention", "Tasks: sentiment, NER, summarization, QA, translation"],
+        resources: [{ name: "Hugging Face NLP Course", url: "https://huggingface.co/learn/nlp-course/" }, { name: "Speech and Language Processing", url: "https://web.stanford.edu/~jurafsky/slp3/" }, { name: "spaCy Course", url: "https://course.spacy.io/" }, { name: "NLTK Book", url: "https://www.nltk.org/book/" }],
+        projects: [{ name: "TF-IDF search engine", desc: "Compare keyword search against embedding search later." }, { name: "Named entity recognizer", desc: "Extract names, organizations, dates, and locations." }, { name: "Sentiment analysis system", desc: "Compare logistic regression, LSTM, and transformer baselines." }],
+        criteria: ["Explain tokenization", "Explain keyword search versus semantic search", "Explain what embeddings represent", "Build a basic NLP pipeline"]
+      },
+      {
+        id: 5,
+        title: "Transformers",
+        image: "assets/phase-05-transformers.png",
+        duration: "3-5 weeks",
+        difficulty: "Advanced",
+        outcome: "Understand the architecture behind modern LLMs.",
+        checkpoint: "Can you trace Q, K, V through self-attention without relying on a diagram?",
+        focusTags: ["attention", "QKV", "BERT", "GPT"],
+        goal: "Understand the architecture behind modern LLMs.",
+        topics: ["Attention, self-attention, multi-head attention, Q/K/V, positional encoding", "Encoder-only models like BERT, decoder-only models like GPT, encoder-decoder models like T5", "Pretraining versus fine-tuning, MLM versus causal LM, context windows, parameters versus tokens"],
+        resources: [{ name: "D2L: Transformers", url: "https://d2l.ai/chapter_attention-mechanisms-and-transformers/index.html" }, { name: "The Illustrated Transformer", url: "https://jalammar.github.io/illustrated-transformer/" }, { name: "The Annotated Transformer", url: "https://nlp.seas.harvard.edu/annotated-transformer/" }, { name: "Attention Is All You Need", url: "https://arxiv.org/abs/1706.03762" }, { name: "HF Transformers Docs", url: "https://huggingface.co/docs/transformers/index" }],
+        projects: [{ name: "Implement attention from scratch", desc: "Build scaled dot-product attention in NumPy or PyTorch." }, { name: "Small transformer classifier", desc: "Train on a text classification dataset." }, { name: "Tiny GPT-style model", desc: "Train on a small corpus for understanding." }],
+        criteria: ["Explain self-attention clearly", "Explain why transformers handle long-range dependencies better", "Explain encoder-only versus decoder-only differences", "Implement a small transformer block"]
+      },
+      {
+        id: 6,
+        title: "LLM Fundamentals",
+        image: "assets/phase-06-llm-fundamentals.png",
+        duration: "3-4 weeks",
+        difficulty: "Intermediate to advanced",
+        outcome: "Use LLM APIs safely with structured outputs.",
+        checkpoint: "Can you design a model call that validates output and recovers from malformed JSON?",
+        focusTags: ["tokens", "sampling", "structured output", "tool use"],
+        goal: "Understand how large language models are trained, adapted, and used.",
+        topics: ["Autoregressive modeling, tokenizers, BPE, SentencePiece, temperature, top-k and top-p", "Instruction tuning, SFT, RLHF, preference optimization, alignment", "Chat, completion, structured output, function calling, agents, RAG, fine-tuning"],
+        resources: [{ name: "Hugging Face LLM Course", url: "https://huggingface.co/learn/llm-course/en/chapter1/1" }, { name: "OpenAI API Docs", url: "https://platform.openai.com/docs" }, { name: "Anthropic Docs", url: "https://docs.anthropic.com/" }, { name: "Gemini API Docs", url: "https://ai.google.dev/docs" }],
+        projects: [{ name: "LLM-powered summarizer", desc: "Add length, tone, and citation controls." }, { name: "Structured data extractor", desc: "Output JSON with validation and retry logic." }, { name: "SQL assistant", desc: "Ground natural language to SQL in schema context." }],
+        criteria: ["Explain how an LLM generates text", "Explain temperature and sampling", "Use an LLM API safely", "Generate structured output reliably", "Add validation around model output"]
+      },
+      {
+        id: 7,
+        title: "Prompt Engineering and App Design",
+        image: "assets/phase-07-prompt-design.png",
+        duration: "2-3 weeks",
+        difficulty: "Intermediate",
+        outcome: "Design interaction patterns that survive real inputs.",
+        checkpoint: "Can you state when a prompt should become a tool, validator, retrieval step, or workflow?",
+        focusTags: ["prompt patterns", "tools", "guardrails", "workflow design"],
+        goal: "Learn how to design reliable interaction patterns with LLMs.",
+        topics: ["System and user prompts, few-shot examples, delimiters, step decomposition, JSON constraints", "Classification, extraction, summarization, tool calling, workflow automation", "Prompt injection, data leakage, over-reliance, unstable formatting"],
+        resources: [{ name: "OpenAI Prompt Guide", url: "https://developers.openai.com/api/docs/guides/prompt-engineering" }, { name: "Prompt Engineering Guide", url: "https://www.promptingguide.ai/" }, { name: "FSDL LLM Bootcamp", url: "https://fullstackdeeplearning.com/llm-bootcamp/" }],
+        projects: [{ name: "Support reply assistant", desc: "Classify intent, retrieve policy, draft response, and require approval." }, { name: "Meeting notes assistant", desc: "Summarize transcript and extract decisions/action items." }, { name: "Document review assistant", desc: "Check compliance and produce a structured report." }],
+        criteria: ["Design prompts that produce stable structured output", "Use few-shot examples effectively", "Detect when prompting is not enough", "Add validation, retries, and fallback behavior"]
+      },
+      {
+        id: 8,
+        title: "Retrieval-Augmented Generation",
+        image: "assets/phase-08-rag.png",
+        duration: "4-6 weeks",
+        difficulty: "Advanced",
+        outcome: "Connect LLMs to private or updated knowledge.",
+        checkpoint: "Can you debug whether a bad answer came from retrieval, ranking, prompt assembly, or generation?",
+        focusTags: ["embeddings", "chunking", "vector search", "citations"],
+        goal: "Connect LLMs to external knowledge for private or updated documents.",
+        topics: ["Embeddings, vector databases, chunking, metadata, hybrid search, reranking, query rewriting", "Poor chunking, irrelevant retrieval, hallucinated citations, overloaded prompts", "pgvector, Qdrant, Weaviate, Milvus, Elasticsearch, LlamaIndex, LangChain"],
+        resources: [{ name: "LlamaIndex Docs", url: "https://docs.llamaindex.ai/" }, { name: "LangChain Docs", url: "https://python.langchain.com/docs/" }, { name: "Qdrant Docs", url: "https://qdrant.tech/documentation/" }, { name: "pgvector GitHub", url: "https://github.com/pgvector/pgvector" }, { name: "Weaviate Docs", url: "https://weaviate.io/developers/weaviate" }],
+        projects: [{ name: "Production-style RAG system", desc: "Build ingestion, chunking, embedding, vector search, reranking, prompting, citations, feedback, and eval dashboard." }],
+        criteria: ["Explain how RAG differs from fine-tuning", "Build an ingestion pipeline", "Debug poor retrieval quality", "Add citations to generated answers", "Evaluate retrieval and answer quality separately"]
+      },
+      {
+        id: 9,
+        title: "Fine-Tuning and Model Adaptation",
+        image: "assets/phase-09-fine-tuning.png",
+        duration: "3-5 weeks",
+        difficulty: "Advanced",
+        outcome: "Know when adaptation beats prompting or RAG.",
+        checkpoint: "Can you prove a fine-tuned model is better than a prompted baseline on a held-out set?",
+        focusTags: ["SFT", "LoRA", "datasets", "quantization"],
+        goal: "Learn when and how to adapt a model for a specific task.",
+        topics: ["SFT, instruction tuning, LoRA, QLoRA, PEFT, dataset formatting, quantization", "When to use: specific style, narrow task, structured extraction, lower latency, reduced prompt length"],
+        resources: [{ name: "Hugging Face LLM Course", url: "https://huggingface.co/learn/llm-course/" }, { name: "HF PEFT Docs", url: "https://huggingface.co/docs/peft/index" }, { name: "HF TRL Docs", url: "https://huggingface.co/docs/trl/index" }, { name: "Axolotl Docs", url: "https://docs.axolotl.ai/" }, { name: "Unsloth Docs", url: "https://docs.unsloth.ai/" }],
+        projects: [{ name: "Fine-tune for extraction", desc: "Measure JSON validity and field accuracy." }, { name: "Fine-tune for classification", desc: "Compare against a prompted baseline." }, { name: "Fine-tune a style model", desc: "Compare against prompt-only behavior." }],
+        criteria: ["Decide whether fine-tuning is necessary", "Prepare a clean training dataset", "Run a small fine-tuning job", "Compare fine-tuned model against baseline", "Explain cost, maintenance, and quality tradeoffs"]
+      },
+      {
+        id: 10,
+        title: "LLM Evaluation",
+        image: "assets/phase-10-evaluation.png",
+        duration: "3-4 weeks",
+        difficulty: "Advanced",
+        outcome: "Measure model quality instead of guessing.",
+        checkpoint: "Can you catch a regression before users do after changing a prompt, retriever, or model?",
+        focusTags: ["golden sets", "faithfulness", "latency", "cost"],
+        goal: "Build systems that measure LLM quality instead of relying on subjective impressions.",
+        topics: ["Unit tests, golden datasets, human eval, LLM-as-judge, retrieval, factuality, safety eval", "Exact match, semantic similarity, faithfulness, citation correctness, retrieval precision/recall, latency, cost", "Ragas, DeepEval, OpenAI Evals, LangSmith, Arize Phoenix, TruLens"],
+        resources: [{ name: "Ragas Docs", url: "https://docs.ragas.io/" }, { name: "DeepEval Docs", url: "https://docs.confident-ai.com/" }, { name: "OpenAI Evals GitHub", url: "https://github.com/openai/evals" }, { name: "LangSmith Docs", url: "https://docs.smith.langchain.com/" }, { name: "Arize Phoenix Docs", url: "https://docs.arize.com/phoenix" }],
+        projects: [{ name: "Evaluation suite for RAG", desc: "Build 50-100 test questions with expected answers, retrieval checks, citation checks, regression tests, cost, and latency tracking." }],
+        criteria: ["Create a reliable test set", "Evaluate retrieval and generation separately", "Detect hallucinations", "Prevent regressions after prompt or model changes", "Explain quality tradeoffs using metrics"]
+      },
+      {
+        id: 11,
+        title: "Production LLM System Design",
+        image: "assets/phase-11-production.png",
+        duration: "4-6 weeks",
+        difficulty: "Advanced",
+        outcome: "Design reliable, observable, cost-aware LLM services.",
+        checkpoint: "Can your architecture degrade gracefully when a model, retriever, or downstream service fails?",
+        focusTags: ["routing", "observability", "security", "fallbacks"],
+        goal: "Design and operate LLM systems that are reliable, observable, secure, and cost-efficient.",
+        topics: ["Gateway, model routing, prompt registry, request tracing, streaming, caching, rate limiting, fallbacks, async, human-in-the-loop", "Retry policies, timeouts, circuit breakers, degraded mode, queues, idempotency", "Prompt injection defense, PII handling, audit logs, tenant isolation, output filtering"],
+        resources: [{ name: "Full Stack Deep Learning", url: "https://fullstackdeeplearning.com/" }, { name: "OpenAI API Docs", url: "https://platform.openai.com/docs" }, { name: "Langfuse Docs", url: "https://langfuse.com/docs" }, { name: "OpenTelemetry Docs", url: "https://opentelemetry.io/docs/" }, { name: "Azure AI/ML Architecture", url: "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/" }],
+        projects: [{ name: "Production LLM platform", desc: "Build an API gateway, auth, prompt templates and versioning, model routing, logging, cost tracking, RAG integration, eval pipeline, admin dashboard, and human approval." }],
+        criteria: ["Design a scalable LLM service", "Explain model routing and fallback", "Monitor cost, latency, and quality", "Handle failures safely", "Build a system maintainable by a team"]
+      }
+    ];
+
+    const timeline = document.getElementById("timeline");
+
+    phasesData.forEach((phase) => {
+      const phaseEl = document.createElement("section");
+      phaseEl.className = "phase";
+      phaseEl.id = `phase-${phase.id}`;
+
+      const resourceHTML = phase.resources.map((resource) => `<a href="${resource.url}" target="_blank" rel="noopener noreferrer" class="resource-tag">${resource.name}</a>`).join("");
+      const projectHTML = phase.projects.map((project) => `<li><strong>${project.name}:</strong> ${project.desc}</li>`).join("");
+      const criteriaHTML = phase.criteria.map((criterion, index) => `<li><input type="checkbox" id="p${phase.id}-c${index}" data-phase="${phase.id}" data-item="${index}"><label for="p${phase.id}-c${index}">${criterion}</label></li>`).join("");
+      const tagsHTML = phase.focusTags.map((tag) => `<span class="focus-tag">${tag}</span>`).join("");
+
+      phaseEl.innerHTML = `
+        <div class="phase-header" onclick="togglePhase(${phase.id})" role="button" tabindex="0" aria-controls="phase-content-${phase.id}">
+          <div class="phase-title-row">
+            <span class="phase-number">${String(phase.id).padStart(2, "0")}</span>
+            <div>
+              <h2>Phase ${phase.id}: ${phase.title}</h2>
+              <p>${phase.outcome}</p>
+            </div>
+          </div>
+          <div class="phase-controls">
+            <div class="mini-progress" aria-hidden="true"><div class="mini-progress-fill" id="mini-${phase.id}"></div></div>
+            <span>Open phase</span>
+          </div>
+        </div>
+        <div class="phase-image">
+          <img src="${phase.image}" alt="${phase.title} illustration" loading="lazy" onerror="this.parentElement.classList.add('image-missing')">
+        </div>
+        <div class="phase-content" id="phase-content-${phase.id}">
+          <div class="phase-content-inner">
+            <div class="meta-grid">
+              <div class="meta-card"><span>Time estimate</span><b>${phase.duration}</b></div>
+              <div class="meta-card"><span>Difficulty</span><b>${phase.difficulty}</b></div>
+              <div class="meta-card"><span>Outcome</span><b>${phase.outcome}</b></div>
+            </div>
+            <div class="focus-tags">${tagsHTML}</div>
+            <div class="content-grid">
+              <div>
+                <div class="section"><h3>Goal</h3><p>${phase.goal}</p></div>
+                <div class="section"><h3>What to Learn</h3><ul>${phase.topics.map((topic) => `<li>${topic}</li>`).join("")}</ul></div>
+                <div class="section"><h3>Main Resources</h3><div class="resource-list">${resourceHTML}</div></div>
+              </div>
+              <aside>
+                <div class="project-callout"><h3>Build this next</h3><ul>${projectHTML}</ul></div>
+                <div class="checkpoint"><h3>Checkpoint question</h3><p>${phase.checkpoint}</p></div>
+                <div class="section"><h3>Completion Criteria</h3><ul class="criteria-list">${criteriaHTML}</ul></div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      `;
+
+      phaseEl.querySelector(".phase-header").addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          togglePhase(phase.id);
+        }
+      });
+
+      timeline.appendChild(phaseEl);
+    });
+
+    let progress = JSON.parse(localStorage.getItem("ml_to_llm_progress_v2")) || {};
+    const totalItems = phasesData.reduce((acc, phase) => acc + phase.criteria.length, 0);
+
+    function initProgress() {
+      document.querySelectorAll('input[type="checkbox"]').forEach((checkbox) => {
+        const key = `${checkbox.dataset.phase}-${checkbox.dataset.item}`;
+        if (progress[key]) checkbox.checked = true;
+        checkbox.addEventListener("change", updateProgress);
+      });
+      updateProgress();
+    }
+
+    function updateProgress() {
+      let completed = 0;
+      const phaseTotals = {};
+
+      phasesData.forEach((phase) => {
+        phaseTotals[phase.id] = 0;
+        phase.criteria.forEach((_, index) => {
+          const checkbox = document.querySelector(`input[data-phase="${phase.id}"][data-item="${index}"]`);
+          if (checkbox.checked) {
+            completed++;
+            phaseTotals[phase.id]++;
+            progress[`${phase.id}-${index}`] = true;
+            checkbox.parentElement.classList.add("checked");
+          } else {
+            progress[`${phase.id}-${index}`] = false;
+            checkbox.parentElement.classList.remove("checked");
+          }
+        });
+      });
+
+      localStorage.setItem("ml_to_llm_progress_v2", JSON.stringify(progress));
+
+      document.getElementById("total-completed").textContent = completed;
+      document.getElementById("completion-pct").textContent = `${Math.round((completed / totalItems) * 100)}%`;
+      document.getElementById("main-progress").style.width = `${(completed / totalItems) * 100}%`;
+
+      phasesData.forEach((phase) => {
+        const pct = (phaseTotals[phase.id] / phase.criteria.length) * 100;
+        document.getElementById(`mini-${phase.id}`).style.width = `${pct}%`;
+      });
+    }
+
+    function resetProgress() {
+      if (confirm("Reset all progress? This cannot be undone.")) {
+        progress = {};
+        localStorage.removeItem("ml_to_llm_progress_v2");
+        document.querySelectorAll('input[type="checkbox"]').forEach((checkbox) => checkbox.checked = false);
+        document.querySelectorAll(".criteria-list li").forEach((item) => item.classList.remove("checked"));
+        updateProgress();
+      }
+    }
+
+    function togglePhase(id) {
+      const phase = document.getElementById(`phase-${id}`);
+      const isExpanded = phase.classList.toggle("expanded");
+      phase.querySelector(".phase-header").setAttribute("aria-expanded", String(isExpanded));
+    }
+
+    function expandAll() {
+      document.querySelectorAll(".phase").forEach((phase) => {
+        phase.classList.add("expanded");
+        phase.querySelector(".phase-header").setAttribute("aria-expanded", "true");
+      });
+    }
+
+    function collapseAll() {
+      document.querySelectorAll(".phase").forEach((phase) => {
+        phase.classList.remove("expanded");
+        phase.querySelector(".phase-header").setAttribute("aria-expanded", "false");
+      });
+    }
+
+    function toggleTheme() {
+      const isDark = document.body.getAttribute("data-theme") === "dark";
+      const nextTheme = isDark ? "light" : "dark";
+      document.body.setAttribute("data-theme", nextTheme);
+      localStorage.setItem("theme", nextTheme);
+    }
+
+    initProgress();
+    if (localStorage.getItem("theme") === "dark") document.body.setAttribute("data-theme", "dark");
+  </script>
+</body>
+</html>
